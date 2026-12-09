@@ -1,0 +1,84 @@
+:root{font-family:Arial,sans-serif;color:#f9e3df;background:#cda5a5;font-synthesis:none}*{box-sizing:border-box}body{margin:0}main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}.wheel{width:min(78vh,90vw,680px);aspect-ratio:1;touch-action:pan-y}.wheel svg{width:100%;height:100%;overflow:visible}.ring{fill:none;stroke:#f9e3df;stroke-width:3}.axis,.diagonal{stroke:#f9e3df;stroke-width:3}.sun-center{fill:#cda5a5}.rays{fill:#f9e3df;pointer-events:none}.point{cursor:pointer;outline:none}.hit{fill:transparent}.dot{fill:#f9e3df;transform-box:fill-box;transform-origin:center;transition:transform .2s ease,filter .2s ease}.point:hover .dot,.point:focus-visible .dot{transform:scale(1.35);filter:drop-shadow(0 0 5px #fff8)}.point.selected .dot{transform:scale(1.2)}.status{height:1em;margin:8px 0 0;color:#f9e3df;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}@media(prefers-reduced-motion:reduce){.rays,.dot{transition:none}}
+:root .spoke{fill:#f9e3df;pointer-events:none}
+.scene{overflow:hidden;min-height:100svh}.composition{position:relative;display:grid;place-items:center}.wheel-entrance{animation:wheel-reveal 1.8s cubic-bezier(.16,1,.3,1) both}.login-entrance{position:absolute;width:min(290px,64vw);animation:form-reveal 1s .8s cubic-bezier(.16,1,.3,1) both}.login{display:flex;flex-direction:column;gap:15px;padding:27px 24px 23px;background:rgba(195,148,149,.94);border:1px solid rgba(249,227,223,.46);box-shadow:0 12px 55px rgba(104,62,66,.13);text-align:left}.login-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.72}.login h1{font-family:Georgia,serif;font-size:clamp(23px,4vw,29px);font-weight:400;line-height:1.05;margin:0 0 5px}.login label{display:grid;gap:6px}.login label span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}.login input{width:100%;border:0;border-bottom:1px solid rgba(249,227,223,.55);border-radius:0;background:transparent;color:#fff4f0;font:inherit;font-size:14px;padding:7px 0;outline:none}.login input::placeholder{color:rgba(249,227,223,.58)}.login input:focus{border-bottom-color:#fff}.login button,.complete button{cursor:pointer;font:inherit}.login button{display:flex;justify-content:space-between;margin-top:3px;padding:11px 13px;border:1px solid rgba(249,227,223,.8);background:#f9e3df;color:#a87578;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}.login button:hover{background:#fff4f0}.is-leaving .wheel-entrance{animation:wheel-vanish 1.1s cubic-bezier(.65,0,.8,.2) both}.is-leaving .login-entrance{animation:form-vanish .8s cubic-bezier(.65,0,.8,.2) both}.complete{text-align:center;animation:complete-reveal .8s ease both}.complete-star{font-size:40px}.complete p{font:30px Georgia,serif;margin:14px 0 22px}.complete button{border:0;border-bottom:1px solid currentColor;background:none;color:inherit;padding:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}@keyframes wheel-reveal{from{opacity:0;transform:scale(.005) rotate(-35deg)}20%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes form-reveal{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}@keyframes wheel-vanish{from{opacity:1;transform:scale(1) rotate(0)}to{opacity:0;transform:scale(.005) rotate(35deg)}}@keyframes form-vanish{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.02)}}@keyframes complete-reveal{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}@media(max-width:500px){.login{padding:18px;gap:10px}.login h1{font-size:21px}.login-entrance{width:min(250px,65vw)}.wheel{width:min(96vw,78vh)}}@media(prefers-reduced-motion:reduce){.wheel-entrance,.login-entrance,.is-leaving .wheel-entrance,.is-leaving .login-entrance,.complete{animation-duration:.01ms;animation-delay:0ms}}
+.composition::before{content:'✦';position:absolute;z-index:2;color:#fff4f0;font-size:30px;line-height:1;pointer-events:none;animation:star-birth 1.5s ease-out both;text-shadow:0 0 12px #fff,0 0 36px #f9e3df}
+.wheel-entrance{animation:wheel-birth 2.4s cubic-bezier(.22,1,.36,1) both}
+.login-entrance{animation:form-reveal 1s 1.6s cubic-bezier(.16,1,.3,1) both}
+.is-leaving::before{animation:none;opacity:0}
+.is-leaving .wheel-entrance{animation:wheel-approach 1.1s cubic-bezier(.55,0,.9,.45) both}
+.is-leaving .login-entrance{animation:form-approach .75s cubic-bezier(.55,0,.9,.45) both}
+@keyframes star-birth{0%{opacity:0;transform:scale(.05)}20%{opacity:1;transform:scale(.4)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
+@keyframes wheel-birth{0%,20%{opacity:0;transform:scale(.005)}35%{opacity:.9;transform:scale(.025)}100%{opacity:1;transform:scale(1)}}
+@keyframes wheel-approach{0%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(12)}}
+@keyframes form-approach{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.5)}}
+@media(prefers-reduced-motion:reduce){.composition::before{animation:none;opacity:0}.wheel-entrance,.login-entrance,.is-leaving .wheel-entrance,.is-leaving .login-entrance{animation-duration:.01ms;animation-delay:0ms}}
+.composition::before{content:'';width:76px;height:76px;background:url('./birth-star.webp') center / contain no-repeat;text-shadow:none;animation:star-birth 1.65s ease-out both;filter:drop-shadow(0 0 12px rgba(255,232,181,.55))}
+.ring{transform-origin:300px 300px;stroke-dasharray:1351;animation:ring-bloom 2.2s .35s cubic-bezier(.16,1,.3,1) both}
+.spoke path{transform-box:fill-box;transform-origin:center top;animation:spoke-bloom 1.8s .45s cubic-bezier(.2,.8,.2,1) both}
+.rays{transform-origin:300px 300px;animation:sun-bloom 2s .5s cubic-bezier(.2,.8,.2,1) both}
+.point{animation:point-bloom 1.3s .9s ease-out both}
+@keyframes ring-bloom{0%{opacity:0;stroke-dashoffset:1351;transform:scale(.8)}65%{opacity:1;transform:scale(1.015)}100%{opacity:1;stroke-dashoffset:0;transform:scale(1)}}
+@keyframes spoke-bloom{0%{opacity:0;transform:scaleY(.12)}70%{opacity:1;transform:scaleY(1.05)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes sun-bloom{0%{opacity:0;transform:scale(.35)}65%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes point-bloom{0%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ring,.spoke path,.rays,.point{animation:none}}
+.wheel-entrance{animation:none}
+.composition::before{width:32px;height:32px;animation:little-star 1.6s ease both}
+.composition::after{content:'';position:absolute;z-index:3;width:45px;height:12px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,244,204,.9),transparent);filter:blur(3px);animation:star-glint 1.3s ease-in-out both}
+.birth-spiral{fill:none;stroke:#f9e3df;stroke-width:3;stroke-linecap:round;stroke-dasharray:2000;animation:spiral-draw 3s ease both;pointer-events:none}
+.ring{animation:ring-appear .4s 2.7s ease both}
+.spoke path{animation:spoke-appear .3s 2.35s ease both}
+.rays{animation:sun-appear 1.1s 2.65s cubic-bezier(.2,.8,.2,1) both}
+.point{animation:point-appear .1s 3.65s both}
+.dot{animation:dot-grow .7s 3.65s cubic-bezier(.2,1.5,.4,1) backwards}
+.login-entrance{animation:form-reveal 1s 4.25s cubic-bezier(.16,1,.3,1) both}
+.is-leaving::after{animation:none;opacity:0}
+.is-leaving .wheel-entrance{animation:wheel-approach 1.1s cubic-bezier(.55,0,.9,.45) both}
+.is-leaving .login-entrance{animation:form-approach .75s cubic-bezier(.55,0,.9,.45) both}
+@keyframes little-star{0%{opacity:0}15%,65%{opacity:1}100%{opacity:0}}
+@keyframes star-glint{0%{opacity:0;transform:translateX(26px)}25%{opacity:.9}80%{opacity:.8}100%{opacity:0;transform:translateX(-26px)}}
+@keyframes spiral-draw{0%,30%{opacity:0;stroke-dashoffset:2000}40%{opacity:1}85%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ring-appear{from{opacity:0}to{opacity:1}}
+@keyframes spoke-appear{from{opacity:0}to{opacity:1}}
+@keyframes sun-appear{from{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes point-appear{from{opacity:0}to{opacity:1}}
+@keyframes dot-grow{from{transform:scale(0)}70%{transform:scale(1.2)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.composition::after,.birth-spiral{display:none}.ring,.spoke path,.rays,.point,.dot{animation:none}.login-entrance{animation-duration:.01ms;animation-delay:0ms}}
+.composition::before{width:48px;height:48px;background-image:url('./birth-star.svg');animation:star-twinkle 1.65s ease-in-out both;filter:none}
+.birth-spiral{stroke-dasharray:1;stroke-dashoffset:1;animation:spiral-unfurl 3s cubic-bezier(.22,.6,.22,1) both;transform-origin:300px 300px}
+@keyframes star-twinkle{0%{opacity:0;transform:scale(.55);filter:brightness(.7)}25%{opacity:.9;transform:scale(.85);filter:brightness(1)}45%{opacity:1;transform:scale(1.13);filter:brightness(1.8) drop-shadow(0 0 7px #ffe4a0)}70%{opacity:.9;transform:scale(.95);filter:brightness(1.15)}100%{opacity:0;transform:scale(.6);filter:brightness(1)}}
+@keyframes spiral-unfurl{0%,24%{opacity:0;stroke-dashoffset:1;transform:rotate(-35deg) scale(.8)}35%{opacity:1}88%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.composition::before{animation:none;opacity:0}}
+.birth-spark{pointer-events:none;opacity:0;animation:spark-flight 2.25s ease both}
+.birth-spark circle{filter:drop-shadow(0 0 5px #ffe4a0)}
+.ring{animation:ring-appear .6s 2.1s ease both}
+@keyframes spark-flight{0%,25%{opacity:0}35%,72%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.birth-spark{display:none}.ring{animation:none}}
+.composition::before{animation-duration:1.155s}
+.composition::after{animation-duration:.91s}
+.birth-spark{animation-duration:1.33s}
+.ring-traces{animation-delay:2.114s;animation-duration:.084s}
+.ring-traces path{animation-delay:1.204s;animation-duration:.91s}
+.ring{animation-delay:2.114s;animation-duration:.084s}
+.spoke path{animation-delay:1.645s;animation-duration:.21s}
+.rays{animation-delay:1.855s;animation-duration:.77s}
+.point{animation-delay:2.555s;animation-duration:.07s}
+.dot{animation-delay:2.555s;animation-duration:.49s}
+.login-entrance{animation-delay:2.975s;animation-duration:.7s}
+.is-leaving .wheel-entrance{animation-duration:.77s}
+.is-leaving .login-entrance{animation-duration:.525s}
+@media(prefers-reduced-motion:reduce){.composition::before,.composition::after{animation:none}.ring,.ring-traces,.birth-spark,.spoke path,.rays,.point,.dot{animation:none}.login-entrance,.is-leaving .wheel-entrance,.is-leaving .login-entrance{animation-duration:.01ms;animation-delay:0ms}}
+.ring-traces{fill:none;stroke:#f9e3df;stroke-width:3;stroke-linecap:round;pointer-events:none;animation:traces-fade .084s 2.114s both}
+.ring-traces path{stroke-dasharray:1;stroke-dashoffset:1;animation:trace-ring .91s 1.204s cubic-bezier(.22,.7,.25,1) both}
+.ring{animation:ring-appear .084s 2.114s ease both}
+@keyframes trace-ring{to{stroke-dashoffset:0}}
+@keyframes traces-fade{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ring-traces{display:none}.ring{animation:none}}
+.birth-spark{animation:spark-scatter 1.33s ease both}
+.birth-spark .spark-particle{filter:drop-shadow(0 0 2px #ffe4a0);animation:particle-scatter .5s var(--particle-delay) ease-out infinite}
+.spark-core{filter:drop-shadow(0 0 5px #ffe6aa);animation:spark-flicker .22s ease-in-out infinite alternate}
+.ring{animation:ring-appear .084s 2.114s ease both}
+@keyframes spark-scatter{0%,25%{opacity:0}34%,75%{opacity:1}100%{opacity:0}}
+@keyframes particle-scatter{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--particle-x),var(--particle-y)) scale(.2)}}
+@keyframes spark-flicker{from{opacity:.7;transform:scale(.75)}to{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.birth-spark{display:none}.ring{animation:none}}

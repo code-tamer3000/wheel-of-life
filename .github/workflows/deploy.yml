@@ -1,0 +1,40 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        run: |
+          docker build -t wheel-of-life-frontend:latest frontend
+          docker build -t wheel-of-life-backend:latest backend
+          docker build -t wheel-of-life-proxy:latest proxy
+      - name: Configure SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Transfer images and start services
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          ssh "$DEPLOY_USER@$DEPLOY_HOST" 'mkdir -p /opt/wheel-of-life'
+          scp compose.yaml "$DEPLOY_USER@$DEPLOY_HOST:/opt/wheel-of-life/compose.yaml"
+          docker save wheel-of-life-frontend:latest wheel-of-life-backend:latest wheel-of-life-proxy:latest | gzip -1 | ssh "$DEPLOY_USER@$DEPLOY_HOST" 'gunzip | docker load'
+          ssh "$DEPLOY_USER@$DEPLOY_HOST" 'cd /opt/wheel-of-life && docker compose up -d --force-recreate --remove-orphans'

@@ -1,0 +1,20 @@
+services:
+  proxy:
+    image: wheel-of-life-proxy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    networks: [app]
+  frontend:
+    image: wheel-of-life-frontend:latest
+    restart: unless-stopped
+    networks: [app]
+  backend:
+    image: wheel-of-life-backend:latest
+    restart: unless-stopped
+    networks: [app]
+networks:
+  app:
