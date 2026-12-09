@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: wheel-of-life-proxy:latest
+    image: ghcr.io/code-tamer3000/wheel-of-life-proxy:${IMAGE_TAG:-latest}
     restart: unless-stopped
     ports:
       - "80:80"
@@ -13,11 +13,11 @@ services:
       - backend
     networks: [app]
   frontend:
-    image: wheel-of-life-frontend:latest
+    image: ghcr.io/code-tamer3000/wheel-of-life-frontend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     networks: [app]
   backend:
-    image: wheel-of-life-backend:latest
+    image: ghcr.io/code-tamer3000/wheel-of-life-backend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     networks: [app]
 networks:
