@@ -4,6 +4,10 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      - /opt/wheel-of-life/certbot/www:/var/www/certbot:ro
+      - /opt/wheel-of-life/certbot/conf:/etc/letsencrypt:ro
     depends_on:
       - frontend
       - backend

@@ -1,0 +1,1 @@
+17 3,15 * * * root /bin/sh /opt/wheel-of-life/renew-cert.sh >> /var/log/wheel-of-life-certbot.log 2>&1
